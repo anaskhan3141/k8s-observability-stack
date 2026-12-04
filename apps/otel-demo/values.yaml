@@ -1,7 +1,9 @@
 components:
   agent:
     enabled: false
-
+  frontend-proxy:
+    service:
+      type: LoadBalancer
 
 jaeger:
   enabled: false
