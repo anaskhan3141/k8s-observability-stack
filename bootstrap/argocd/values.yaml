@@ -1,0 +1,14 @@
+global:
+  domain: argocd.local
+
+configs:
+  params:
+    server.insecure: true
+
+server:
+  service:
+    type: LoadBalancer
+    loadBalancerIP: 10.1.121.241
+
+dex:
+  enabled: false
