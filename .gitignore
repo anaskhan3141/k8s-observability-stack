@@ -4,3 +4,4 @@ kubeconfig*
 *.secret.yaml
 *-secret.yaml
 .DS_Store
+*.save
