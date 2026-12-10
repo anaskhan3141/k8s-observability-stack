@@ -25,6 +25,10 @@ opentelemetry-collector:
         endpoint: http://loki.monitoring.svc:3100/otlp
         tls:
           insecure: true
+      otlp_http/prometheus:
+        endpoint: http://kube-prometheus-stack-prometheus.monitoring.svc:9090/api/v1/otlp
+        tls:
+          insecure: true
     service:
       pipelines:
         traces:
