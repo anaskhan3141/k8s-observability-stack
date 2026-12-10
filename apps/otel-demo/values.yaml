@@ -15,6 +15,9 @@ opensearch:
   enabled: false
 
 opentelemetry-collector:
+  presets:
+    kubeletMetrics:
+      enabled: false
   config:
     exporters:
       otlp_grpc/tempo:
