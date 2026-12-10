@@ -1,5 +1,6 @@
 prometheus:
   prometheusSpec:
+    enableOTLPReceiver: true
     retention: 3d
     serviceMonitorSelectorNilUsesHelmValues: false
     podMonitorSelectorNilUsesHelmValues: false
