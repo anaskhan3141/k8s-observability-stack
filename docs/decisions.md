@@ -1,5 +1,20 @@
 # Decisions
 
+## Prometheus: 3 days of retention because of lab disk space
+
+Prometheus keeps 3 days on a 10Gi volume. That used about 2.9 GiB with
+218k active series. A week of data would need roughly 7 GiB plus WAL.
+Longhorn showed only 24-30 GiB free on each worker, with 3 replicas per
+volume, so I did not grow the volume. This is a lab constraint, not a
+design choice. A real setup would use a longer retention with larger
+volumes or remote storage such as Thanos or Mimir.
+
+Effect on SLOs: I cannot evaluate a 7 or 30 day window with 3 days of
+data. The SLO uses a short period and I treat the fast burn alerts
+(5m/1h and 30m/6h) as the meaningful ones. The slow 1d and 3d burn
+windows are at the edge of what Prometheus holds.
+
+
 ## Tempo: single-binary chart
 
 I used `grafana/tempo` 1.24.4. Helm prints that the chart is deprecated, but
