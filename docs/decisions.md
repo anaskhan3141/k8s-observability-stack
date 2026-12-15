@@ -36,3 +36,12 @@ production.
 The collector's kubeletstats receiver failed TLS verification because the
 kubelet certs have no IP SANs. kube-prometheus-stack already scrapes the
 kubelet, so I turned the preset off instead of skipping verification.
+
+
+## Sloth with a 7 day custom window
+
+Sloth only ships 30d and 28d periods, and I only have 3 days of metrics.
+I loaded a custom 7d window catalog (the example from the Sloth docs).
+The slow ticket alert uses a 3d window, which is all Prometheus holds, and
+the remaining error budget over 7d is computed from at most 3 days of
+data. I turned off the common SLI plugins since I use my own queries.
