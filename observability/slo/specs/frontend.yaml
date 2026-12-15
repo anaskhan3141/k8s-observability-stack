@@ -1,0 +1,50 @@
+apiVersion: sloth.slok.dev/v1
+kind: PrometheusServiceLevel
+metadata:
+  name: frontend
+  namespace: monitoring
+spec:
+  service: frontend
+  labels:
+    team: lab
+  slos:
+    - name: availability
+      objective: 99.5
+      description: Share of frontend server spans that do not end in error.
+      sli:
+        events:
+          errorQuery: |
+            sum(rate(traces_span_metrics_calls_total{service_name="frontend",span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR"}[{{.window}}])) or vector(0)
+          totalQuery: |
+            sum(rate(traces_span_metrics_calls_total{service_name="frontend",span_kind="SPAN_KIND_SERVER"}[{{.window}}]))
+      alerting:
+        name: FrontendAvailability
+        labels:
+          team: lab
+        pageAlert:
+          labels:
+            severity: page
+        ticketAlert:
+          labels:
+            severity: ticket
+    - name: latency
+      objective: 95
+      description: Share of frontend server spans that finish within 1000 ms.
+      sli:
+        events:
+          errorQuery: |
+            sum(rate(traces_span_metrics_duration_milliseconds_count{service_name="frontend",span_kind="SPAN_KIND_SERVER"}[{{.window}}]))
+            -
+            sum(rate(traces_span_metrics_duration_milliseconds_bucket{service_name="frontend",span_kind="SPAN_KIND_SERVER",le="1000"}[{{.window}}]))
+          totalQuery: |
+            sum(rate(traces_span_metrics_duration_milliseconds_count{service_name="frontend",span_kind="SPAN_KIND_SERVER"}[{{.window}}]))
+      alerting:
+        name: FrontendLatency
+        labels:
+          team: lab
+        pageAlert:
+          labels:
+            severity: page
+        ticketAlert:
+          labels:
+            severity: ticket
